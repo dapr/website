@@ -129,7 +129,7 @@ adopters:
     cta :
       enable : true
       label : "Read the article"
-      link : "https://customers.microsoft.com/en-us/story/1336089737047375040-zeiss-accelerates-cloud-first-development-on-azure-and-streamlines-order-processing"
+      link : "https://endusers.cncf.io/architectures/zeiss/"
       
   - logo : "images/adoptedby/ignition-group.png"
     company: "Ignition Group"
@@ -140,7 +140,7 @@ adopters:
     cta :
       enable : true
       label : "Read the article"
-      link : "https://customers.microsoft.com/en-us/story/1335733425802443016-ignition-group-speeds-development-and-payment-processing-using-dapr-and-azure"
+      link : "https://www.diagrid.io/case-studies/ignition-group"
 
   - logo : "images/adoptedby/legentic.png"
     company: "Legentic"

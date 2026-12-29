@@ -56,7 +56,7 @@ One exception is the menus in the header and footer of the website which are def
 Image assets are stored at [/static/images](https://github.com/dapr/website/tree/master/static/images)
 
 ### Editing the theme
-The website uses a modified [Bigspring theme](https://themes.gohugo.io/bigspring-hugo-startup-theme/). You can find the documentation for the original theme [here](https://docs.gethugothemes.com/bigspring/).
+The website uses a modified [Bigspring theme](https://github.com/gethugothemes/bigspring-light-hugo). You can find the documentation for the original theme [here](https://docs.gethugothemes.com/bigspring/).
 
 All theme files are found at [/themes/bigspring](https://github.com/dapr/website/blob/master/themes/bigspring). Most likely changes you will be looking to do are to the main index file [/themes/bigspring/layouts/index.html](https://github.com/dapr/website/blob/master/themes/bigspring/layouts/index.html) this file uses content (like text and image file names) from [/data/homepage.yml](https://github.com/dapr/website/blob/master/data/homepage.yml)
 
