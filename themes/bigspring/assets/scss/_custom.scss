@@ -825,7 +825,8 @@ h2.video {
         position: relative;
         z-index: 10;
    }
-    .navLinkContainer {
+    /* .navbar prefix: has to outrank the `.navbar ul` rule that hides the list. */
+    .navbar .navLinkContainer {
         display: flex;
         flex-direction: column;
         position: fixed;

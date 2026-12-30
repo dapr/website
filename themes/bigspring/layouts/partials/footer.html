@@ -59,21 +59,15 @@
 {{ $script := resources.Get "js/script.js" | minify}}
 <script src="{{ $script.Permalink }}"></script>
 <script>
-// hamburger menu logic
+// hamburger menu logic. Only classes change here: .navLinkContainer is styled
+// in the mobile media query, so the desktop nav is unaffected after a resize.
 const handleToggle = () => {
   const menuToggleNode = document.getElementById("mobile-menu");
-  let navBarLinkContainer = document.getElementById("navLinkWrapper");
+  const navBarLinkContainer = document.getElementById("navLinkWrapper");
 
-  if (menuToggleNode.className === "menu-toggle") {
-    menuToggleNode.className = "menu-toggle is-active";
-    menuToggleNode.setAttribute("aria-expanded", "true");
-    navBarLinkContainer.style.display = "flex";
-    navBarLinkContainer.className = "navLinkContainer list-style-none";
-  } else {
-    menuToggleNode.className = "menu-toggle";
-    menuToggleNode.setAttribute("aria-expanded", "false");
-    navBarLinkContainer.style.display = "none";
-  };
+  const open = menuToggleNode.classList.toggle("is-active");
+  menuToggleNode.setAttribute("aria-expanded", open ? "true" : "false");
+  navBarLinkContainer.classList.toggle("navLinkContainer", open);
 };
 
 // desktop dropdown toggles; on mobile the submenu is always shown

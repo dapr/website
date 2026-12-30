@@ -100,3 +100,32 @@ test.describe('mobile nav dropdown', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   });
 });
+
+test.describe('nav after resizing past the mobile breakpoint', () => {
+  const mobile = { width: 768, height: 1024 };
+  const desktop = { width: 1024, height: 768 };
+  test.use({ viewport: mobile });
+
+  const button = (page) => page.locator('#mobile-menu');
+  const nav = (page) => page.locator('#navLinkWrapper');
+
+  test('the menu button opens and closes the menu', async ({ page }) => {
+    await expect(nav(page)).toBeHidden();
+    await button(page).click();
+    await expect(nav(page)).toBeVisible();
+    await expect(button(page)).toHaveAttribute('aria-expanded', 'true');
+    await button(page).click();
+    await expect(nav(page)).toBeHidden();
+    await expect(button(page)).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  for (const [state, clicks] of [['closed', 2], ['left open', 1]]) {
+    test(`the desktop nav shows after the menu was ${state}`, async ({ page }) => {
+      for (let i = 0; i < clicks; i++) await button(page).click();
+      await page.setViewportSize(desktop);
+      await expect(button(page)).toBeHidden();
+      await expect(nav(page)).toBeVisible();
+      await expect(nav(page)).toHaveCSS('flex-direction', 'row');
+    });
+  }
+});
